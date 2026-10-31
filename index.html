@@ -6,6 +6,8 @@
   <title>VPM Drill — Vantage Strategic Communications</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/27manryan/vantage-brand-assets/main/Vantage%20Favicon.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/27manryan/vantage-brand-assets/main/Vantage%20Favicon.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -556,13 +558,13 @@ Morgan: Five paths — Vertical, Audience, Horizontal, Platform, Service. Beachh
 
 VANTAGE VOICE RULES:
 No em dashes. No AI vocabulary (meticulous, elevate, robust, seamless, transformative, comprehensive, cutting-edge).
-Short declarative sentences. Specific over general. Dry humor only when earned.`;
+Follows the 5C rule. Specific over general. Dry humor only when earned.`;
 }
 
 // ── PARSERS ───────────────────────────────────────────────────────────────────
 function parseRecognition(text) {
   function get(key) {
-    const m = text.match(new RegExp(`${key}:\\s*(.+?)(?=\\n[A-Z_]+:|$)`, 's'));
+    const m = text.match(new RegExp(`${key}:\\s*(.+?)(?=\\n[A-Z0-9_]+:|$)`, 's'));
     return m ? m[1].trim() : null;
   }
   return {
@@ -574,7 +576,7 @@ function parseRecognition(text) {
 
 function parseEdit(text) {
   function get(key) {
-    const m = text.match(new RegExp(`${key}:\\s*(.+?)(?=\\n[A-Z_]+:|$)`, 's'));
+    const m = text.match(new RegExp(`${key}:\\s*(.+?)(?=\\n[A-Z0-9_]+:|$)`, 's'));
     return m ? m[1].trim() : null;
   }
   return {
