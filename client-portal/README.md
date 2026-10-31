@@ -15,11 +15,11 @@ Client-facing engagement portal for Vantage Strategic Communications.
 
 The portal is live at `portal.vantagestrat.co`. Steps 1 through 8 are complete.
 
-The official tracked source is this folder in `27manryan/vantage`. The working clone is `/Users/ryanmancuso/Developer/Board-of-Directors/Assets/Vantage/client-portal-deploy`.
+The official tracked source is this folder in `27manryan/vantage`. The working clone is `/Users/ryanmancuso/Developer/vantage/client-portal` (update after cloning).
 
 The repository was reconciled on 2026-07-14 from the newer local production working copy that had been left inside Athenaeum. Lint, 29 tests, type checking, and a production build pass from the recovered source.
 
-Vercel now builds from `main` in this repository with Root Directory set to `Assets/Vantage/client-portal-deploy`. The recovered source passed a preview deployment and deployed successfully to production at `portal.vantagestrat.co` on 2026-07-14.
+Vercel now builds from `main` in this repository with Root Directory set to `client-portal`. The recovered source passed a preview deployment and deployed successfully to production at `portal.vantagestrat.co` on 2026-07-14.
 
 Current verification gaps:
 
