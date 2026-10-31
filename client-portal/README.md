@@ -15,7 +15,7 @@ Client-facing engagement portal for Vantage Strategic Communications.
 
 The portal is live at `portal.vantagestrat.co`. Steps 1 through 8 are complete.
 
-The official tracked source is this folder in `27manryan/Board-of-Directors`. The working clone is `/Users/ryanmancuso/Developer/Board-of-Directors/Assets/Vantage/client-portal-deploy`.
+The official tracked source is this folder in `27manryan/vantage`. The working clone is `/Users/ryanmancuso/Developer/Board-of-Directors/Assets/Vantage/client-portal-deploy`.
 
 The repository was reconciled on 2026-07-14 from the newer local production working copy that had been left inside Athenaeum. Lint, 29 tests, type checking, and a production build pass from the recovered source.
 
