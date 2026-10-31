@@ -36,7 +36,7 @@ Vercel now builds from `main` in that repository with Root Directory set to `Ass
 
 Portal is live on Vercel and in active client use.
 
-- The official tracked source is `27manryan/Board-of-Directors/Assets/Vantage/client-portal-deploy`.
+- The official tracked source is `27manryan/vantage/client-portal` (moved from Board-of-Directors on 2026-10-31; Vercel repoint pending).
 - Lint, 29 tests, type checking, and a production build pass from the recovered local clone.
 - A current unauthenticated production request reaches Vercel and redirects to `/login`.
 - The GitHub source, Vercel project root, production branch, and public alias are reconciled.
