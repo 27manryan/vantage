@@ -185,7 +185,7 @@ export function deriveCurrentGate(rows: GateTableRow[]): 1 | 2 | 3 {
 // BLOCK PARSER — Deliverables
 // =========================================================================
 
-export type NotionDeliverableStatus = "locked" | "in_progress" | "not_started";
+export type NotionDeliverableStatus = "locked" | "in_review" | "in_progress" | "not_started";
 
 export interface ParsedDeliverable {
   code: string;
@@ -199,7 +199,7 @@ function richTextToPlain(richText: RichTextItemResponse[]): string {
 }
 
 function parseHeading(text: string): { code: string; title: string; notionStatus: NotionDeliverableStatus } | null {
-  const match = text.match(/^(D\d{2})\s*[—–-]\s*(.+?)(?:\s*(✅|⏳))?(?:\s*(LOCKED|In Progress))?$/i);
+  const match = text.match(/^(D\d{2})\s*[—–-]\s*(.+?)(?:\s*(✅|🔍|⏳))?(?:\s*(LOCKED|(?:In|Waiting|Ready for) Review|In Progress))?$/i);
   if (!match) return null;
 
   const code = match[1];
@@ -207,10 +207,11 @@ function parseHeading(text: string): { code: string; title: string; notionStatus
   const emoji = match[3] ?? "";
   const statusWord = match[4]?.toLowerCase() ?? "";
 
-  rawTitle = rawTitle.replace(/\s*(✅|⏳)\s*(LOCKED|In Progress)?$/i, "").trim();
+  rawTitle = rawTitle.replace(/\s*(✅|🔍|⏳)\s*(LOCKED|(?:In|Waiting|Ready for) Review|In Progress)?$/i, "").trim();
 
   let notionStatus: NotionDeliverableStatus = "not_started";
   if (emoji === "✅" || statusWord === "locked") notionStatus = "locked";
+  else if (emoji === "🔍" || statusWord.endsWith("review")) notionStatus = "in_review";
   else if (emoji === "⏳" || statusWord === "in progress") notionStatus = "in_progress";
 
   return { code, title: rawTitle, notionStatus };

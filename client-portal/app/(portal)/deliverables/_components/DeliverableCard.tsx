@@ -4,6 +4,7 @@ import type { NotionDeliverableStatus } from "@/lib/notion";
 
 const STATUS_CONFIG: Record<NotionDeliverableStatus, { label: string; icon: string; style: string }> = {
   locked:      { label: "Approved",    icon: "\u2705", style: "bg-[#E6F0E6] text-[#2D5C2D]" },
+  in_review:   { label: "Ready for Your Review", icon: "\uD83D\uDD0D", style: "bg-[#E8EEF7] text-[#1F3A5F]" },
   in_progress: { label: "In Progress", icon: "\u231B", style: "bg-[#FFF8E6] text-[#7A5500]" },
   not_started: { label: "Pending",     icon: "",        style: "bg-[#F0EDE8] text-[#6B7FA3]" },
 };
